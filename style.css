@@ -1575,3 +1575,108 @@ main {
         transform: none;
     }
 }
+
+
+/* ========================================
+   MODULE 7.1 - PAGE GRID LAYOUT
+======================================== */
+
+.page {
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr);
+    grid-template-areas:
+        "masthead masthead"
+        "side main"
+        "foot foot";
+    gap: 16px;
+    width: 100%;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 16px;
+}
+
+.page-header {
+    grid-area: masthead;
+}
+
+.shop-sidebar {
+    grid-area: side;
+    align-self: start;
+    padding: 24px 18px;
+    background: var(--light-background);
+}
+
+.shop-sidebar h2 {
+    margin: 0 0 14px;
+    font-size: 1.4rem;
+    line-height: 1.1;
+}
+
+.shop-sidebar h3 {
+    margin: 28px 0 10px;
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+}
+
+.shop-sidebar p:not(.eyebrow) {
+    color: var(--muted-grey);
+    font-size: 0.85rem;
+}
+
+.shop-sidebar ul {
+    padding-left: 18px;
+    margin: 0;
+}
+
+.shop-sidebar li {
+    margin: 10px 0;
+    font-size: 0.85rem;
+}
+
+.shop-sidebar a {
+    color: var(--dark-ink);
+    text-decoration: none;
+}
+
+.shop-sidebar a:hover {
+    text-decoration: underline;
+}
+
+.page > main {
+    grid-area: main;
+    min-width: 0;
+}
+
+.page > footer {
+    grid-area: foot;
+}
+
+/* RESPONSIVE PAGE GRID */
+
+@media (max-width: 700px) {
+    .page {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            "masthead"
+            "side"
+            "main"
+            "foot";
+        padding: 10px;
+    }
+
+    .shop-sidebar {
+        padding: 20px;
+    }
+}
+
+@media (max-width: 800px) {
+    .product-card {
+        flex-basis: calc(50% - 12px);
+    }
+}
+
+@media (max-width: 600px) {
+    .product-card {
+        flex-basis: 100%;
+    }
+}
