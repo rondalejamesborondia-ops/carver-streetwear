@@ -1577,26 +1577,57 @@ main {
 }
 
 
-/* ========================================
-   MODULE 7.1 - PAGE GRID LAYOUT
-======================================== */
-
+/* Base: Mobile */
 .page {
     display: grid;
-    grid-template-columns: 220px minmax(0, 1fr);
+    grid-template-columns: 1fr;
     grid-template-areas:
-        "masthead masthead"
-        "side main"
-        "foot foot";
+        "masthead"
+        "main"
+        "side"
+        "foot";
     gap: 16px;
     width: 100%;
     max-width: 1440px;
     margin: 0 auto;
-    padding: 16px;
+    padding: 10px;
 }
 
 .page-header {
     grid-area: masthead;
+}
+
+.shop-sidebar {
+    grid-area: side;
+    align-self: start;
+    min-width: 0;
+    padding: 20px;
+    background: var(--light-background);
+}
+
+.page > main {
+    grid-area: main;
+    min-width: 0;
+}
+
+.page > footer {
+    grid-area: foot;
+}
+
+/* Tablet and desktop */
+@media (min-width: 700px) {
+    .page {
+        grid-template-columns: 220px minmax(0, 1fr);
+        grid-template-areas:
+            "masthead masthead"
+            "side main"
+            "foot foot";
+        padding: 16px;
+    }
+
+    .shop-sidebar {
+        padding: 24px 18px;
+    }
 }
 
 .shop-sidebar {
