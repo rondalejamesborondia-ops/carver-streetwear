@@ -1711,3 +1711,246 @@ main {
         flex-basis: 100%;
     }
 }
+
+
+/* ========================================
+   15. SIDEBAR AND HEADER VISUAL POLISH
+   Additional styling — existing structure preserved
+======================================== */
+
+/* SIDEBAR */
+.shop-sidebar {
+    position: relative;
+    padding: 28px 20px;
+    background: #f1f1f1;
+    border: 1px solid #e2e2e2;
+    border-top: 4px solid var(--brand-color);
+}
+
+.shop-sidebar .eyebrow {
+    margin-bottom: 18px;
+    color: #888888;
+    font-size: 0.62rem;
+    letter-spacing: 0.2em;
+}
+
+.shop-sidebar h2 {
+    max-width: 180px;
+    margin-bottom: 16px;
+    font-size: 1.65rem;
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: -0.07em;
+}
+
+.shop-sidebar > p:not(.eyebrow) {
+    margin: 0;
+    color: #666666;
+    font-size: 0.82rem;
+    line-height: 1.8;
+}
+
+.shop-sidebar h3 {
+    margin: 30px 0 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #d5d5d5;
+    color: #888888;
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+}
+
+.shop-sidebar ul {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+}
+
+.shop-sidebar li {
+    margin: 0;
+}
+
+.shop-sidebar li a {
+    display: block;
+    padding: 10px 12px;
+    border: 1px solid transparent;
+    color: var(--dark-ink);
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition:
+        background-color 0.2s ease,
+        color 0.2s ease,
+        border-color 0.2s ease,
+        padding-left 0.2s ease;
+}
+
+.shop-sidebar li a:hover {
+    padding-left: 17px;
+    border-color: #dddddd;
+    background: #ffffff;
+    color: #111111;
+}
+
+/* PHILOSOPHY TEXT */
+.shop-sidebar h3:last-of-type {
+    margin-top: 30px;
+}
+
+.shop-sidebar h3:last-of-type + p {
+    padding: 14px;
+    border-left: 2px solid var(--brand-color);
+    background: #e8e8e8;
+    color: #444444;
+    font-size: 0.78rem;
+    font-weight: 600;
+    line-height: 1.8;
+}
+
+/* HEADER */
+.site-header {
+    position: relative;
+    padding: 25px 5%;
+    background: #ffffff;
+    border-bottom: 1px solid #d8d8d8;
+}
+
+.site-branding {
+    position: relative;
+}
+
+.site-branding .logo,
+.site-branding h1 {
+    color: #111111;
+    font-size: 2.15rem;
+    font-weight: 900;
+    letter-spacing: -0.09em;
+}
+
+.site-branding p {
+    margin-top: 9px;
+    color: #777777;
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.09em;
+}
+
+.site-header nav ul {
+    gap: 28px;
+}
+
+.site-header nav a {
+    position: relative;
+    color: #333333;
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    transition: color 0.2s ease;
+}
+
+.site-header nav a::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: 2px;
+    background: #111111;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.2s ease;
+}
+
+.site-header nav a:hover::after,
+.site-header nav a.active::after {
+    transform: scaleX(1);
+}
+
+.site-header nav a:hover,
+.site-header nav a.active {
+    color: #111111;
+    text-decoration: none;
+}
+
+/* RESPONSIVE SIDEBAR AND HEADER */
+@media (max-width: 700px) {
+    .shop-sidebar {
+        padding: 24px 20px;
+    }
+
+    .shop-sidebar h2 {
+        max-width: none;
+        font-size: 1.5rem;
+    }
+
+    .site-header {
+        gap: 16px;
+    }
+
+    .site-header nav ul {
+        gap: 10px 16px;
+    }
+}
+
+
+/* ========================================
+   16. EDITORIAL DETAILS
+   Small additions for a more refined look
+======================================== */
+
+/* HERO FOOTNOTE */
+.hero-footnote {
+    margin-top: 28px;
+    color: #888888;
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.13em;
+    line-height: 1.8;
+}
+
+.hero-footnote span:first-child {
+    color: #111111;
+}
+
+.hero-footnote-divider {
+    margin: 0 7px;
+    color: #bbbbbb;
+}
+
+/* COLLECTION FOOTER */
+.collection-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-top: 28px;
+    padding: 15px 0;
+    border-top: 1px solid #dddddd;
+    color: #777777;
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+}
+
+.collection-footer span:last-child {
+    color: #222222;
+    text-align: right;
+}
+
+@media (max-width: 600px) {
+    .collection-footer {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .collection-footer span:last-child {
+        text-align: left;
+    }
+
+    .hero-footnote {
+        font-size: 0.58rem;
+    }
+}
